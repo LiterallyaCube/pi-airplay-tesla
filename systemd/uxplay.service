@@ -1,0 +1,12 @@
+[Unit]
+Description=UxPlay AirPlay Receiver
+After=network.target avahi-daemon.service mediamtx.service
+Requires=avahi-daemon.service
+
+[Service]
+ExecStart=/usr/local/bin/uxplay -n "Model 3 AirPlay" -s 1280x720@30 -vsync no -vrtp "config-interval=1 ! udpsink host=127.0.0.1 port=5004" -as "audioconvert ! audioresample ! audio/x-raw,format=S16BE,rate=48000,channels=2 ! rtpL16pay pt=97 ! udpsink host=127.0.0.1 port=5006"
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+logLevel: info
+
+hlsAddress: :8888
+hlsVariant: fmp4
+hlsAlwaysRemux: yes
+webrtcAddress: :8889
+rtspAddress: :8554
+
+paths:
+  airplay:

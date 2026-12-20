@@ -1,0 +1,11 @@
+[Unit]
+Description=Tesla Offline Wi-Fi Connectivity Responder
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/tesla-204.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=GStreamer AirPlay to MediaMTX SRT Bridge
+After=mediamtx.service uxplay.service
+Requires=mediamtx.service
+
+[Service]
+ExecStart=/usr/local/bin/airplay-bridge
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
